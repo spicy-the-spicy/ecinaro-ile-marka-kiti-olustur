@@ -1,4 +1,4 @@
-# ecinaro marka kiti
+# ecinaro ile marka kiti oluştur
 
 Claude'a "bana bir story yap" dediğinizde gelen iş, internette gördüğümüz binlerce tasarımın ortalamasıdır. Canva'yı ya da başka bir aracı bağlamak bunu hızlandırır ama düzeltmez. Çünkü Claude sizin markanızı tanımıyor.
 
@@ -41,17 +41,17 @@ Zamanınız azsa **hızlı kit** kurulur: SKILL.md, dil-kurallari.md, gorsel-kur
 
 | Yol | Ne yapar |
 |---|---|
-| `ecinaro-marka-kiti/SKILL.md` | Kurucu skill ve 5 mod |
-| `ecinaro-marka-kiti/references/mulakat-akisi.md` | 8 aşamalı soru bankası (49 soru), hızlı ve detaylı kit için bitiş şartı |
-| `ecinaro-marka-kiti/references/tasarim-ilkeleri.md` | Renk rolleri, 60-30-10, kontrast, font eşleştirme, tip ölçeği, boşluk, logo ve ton ilkeleri |
-| `ecinaro-marka-kiti/references/dosya-sablonlari.md` | Kitin 10 dosyası için doldurulacak şablonlar |
-| `ecinaro-marka-kiti/references/uygulama-akisi.md` | Marka brief kalıbı, Canva bağlayıcısı, diğer araçlar, ölçü tablosu, prompt kalıpları |
-| `ecinaro-marka-kiti/references/kalite-kontrol.md` | Kit için 12, tasarım için 9 kırmızı ve 8 sarı maddelik liste |
-| `ecinaro-marka-kiti/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
-| `ecinaro-marka-kiti/references/ornek-kit/yaprak-kahve-marka-kiti/` | Bitmiş detaylı **örnek** kit. Yaprak Kahve kurgusal bir markadır. |
-| `ecinaro-marka-kiti/scripts/kit_dogrula.py` | Kiti doğrular |
-| `ecinaro-marka-kiti/scripts/kit_rehber.py` | Kitten HTML marka rehberi üretir |
-| `ecinaro-marka-kiti/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
+| `ecinaro-ile-marka-kiti-olustur/SKILL.md` | Kurucu skill ve 5 mod |
+| `ecinaro-ile-marka-kiti-olustur/references/mulakat-akisi.md` | 8 aşamalı soru bankası (49 soru), hızlı ve detaylı kit için bitiş şartı |
+| `ecinaro-ile-marka-kiti-olustur/references/tasarim-ilkeleri.md` | Renk rolleri, 60-30-10, kontrast, font eşleştirme, tip ölçeği, boşluk, logo ve ton ilkeleri |
+| `ecinaro-ile-marka-kiti-olustur/references/dosya-sablonlari.md` | Kitin 10 dosyası için doldurulacak şablonlar |
+| `ecinaro-ile-marka-kiti-olustur/references/uygulama-akisi.md` | Marka brief kalıbı, Canva bağlayıcısı, diğer araçlar, ölçü tablosu, prompt kalıpları |
+| `ecinaro-ile-marka-kiti-olustur/references/kalite-kontrol.md` | Kit için 12, tasarım için 9 kırmızı ve 8 sarı maddelik liste |
+| `ecinaro-ile-marka-kiti-olustur/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
+| `ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti/` | Bitmiş detaylı **örnek** kit. Yaprak Kahve kurgusal bir markadır. |
+| `ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py` | Kiti doğrular |
+| `ecinaro-ile-marka-kiti-olustur/scripts/kit_rehber.py` | Kitten HTML marka rehberi üretir |
+| `ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
 | `ornek-rehber/yaprak-kahve-marka-rehberi.html` | Örnek kitten üretilmiş rehber. İndirip tarayıcıda açın. |
 
 ## Kurulum
@@ -59,16 +59,16 @@ Zamanınız azsa **hızlı kit** kurulur: SKILL.md, dil-kurallari.md, gorsel-kur
 ### claude.ai
 1. Ayarlarda kod yürütmenin (Code execution and file creation) açık olduğundan emin olun.
 2. Bu repoyu indirin (Code > Download ZIP) ve açın.
-3. `ecinaro-marka-kiti` klasörünü zip'leyin. Ya da hazır betiği kullanın:
+3. `ecinaro-ile-marka-kiti-olustur` klasörünü zip'leyin. Ya da hazır betiği kullanın:
    ```bash
-   python ecinaro-marka-kiti/scripts/kit_paketle.py ecinaro-marka-kiti --sadece-frontmatter
+   python ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py ecinaro-ile-marka-kiti-olustur --sadece-frontmatter
    ```
-4. Customize > Skills > Upload skill ile `ecinaro-marka-kiti.zip` dosyasını yükleyin ve açın.
+4. Customize > Skills > Upload skill ile `ecinaro-ile-marka-kiti-olustur.zip` dosyasını yükleyin ve açın.
 
 ### Claude Code
 ```bash
-git clone https://github.com/spicy-the-spicy/ecinaro-marka-kiti.git
-cp -r ecinaro-marka-kiti/ecinaro-marka-kiti ~/.claude/skills/
+git clone https://github.com/spicy-the-spicy/ecinaro-ile-marka-kiti-olustur.git
+cp -r ecinaro-ile-marka-kiti-olustur/ecinaro-ile-marka-kiti-olustur ~/.claude/skills/
 ```
 Windows'ta hedef klasör `%USERPROFILE%\.claude\skills\` olur. Claude Code'u yeniden başlatın.
 
@@ -111,20 +111,20 @@ Python 3.8+ yeterli, ek paket gerekmez.
 
 ```bash
 # kiti doğrula (hızlı kit için --hizli)
-python ecinaro-marka-kiti/scripts/kit_dogrula.py markaniz-marka-kiti
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py markaniz-marka-kiti
 
 # tek sayfalık HTML rehber üret
-python ecinaro-marka-kiti/scripts/kit_rehber.py markaniz-marka-kiti
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_rehber.py markaniz-marka-kiti
 
 # zip yap (önce doğrular, hata varsa paketlemez)
-python ecinaro-marka-kiti/scripts/kit_paketle.py markaniz-marka-kiti --cikti dist
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py markaniz-marka-kiti --cikti dist
 ```
 
 Doğrulayıcı şunlara bakar: skill adı ve açıklama kuralları, kit türüne göre eksik dosya, her dosyadaki zorunlu başlıklar, haritanın her dosyayı anması, doldurulmamış `{{...}}` alanları, `BELİRSİZ` alanlar, 6 haneli HEX, HEX ile RGB uyumu, tabloda olmayan renk, metin rengi ile zeminin kontrastı, vurgu rengi için "sadece büyük yazı" notu, varlık listesinde adı geçen dosyalar ve tarihli günlük kaydı.
 
 Örnek kiti denemek için:
 ```bash
-python ecinaro-marka-kiti/scripts/kit_dogrula.py ecinaro-marka-kiti/references/ornek-kit/yaprak-kahve-marka-kiti
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti
 ```
 Örnek kitte harita `SKILL.ornek.md` adıyla durur. Kurucu skill'in içinde ikinci bir skill gibi görünmesin diye böyle. Paketlemek isterseniz kopyasında adını `SKILL.md` yapın.
 

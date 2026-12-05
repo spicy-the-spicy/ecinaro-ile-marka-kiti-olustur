@@ -1,9 +1,9 @@
 ---
-name: ecinaro-marka-kiti
-description: Detaylı bir marka kiti kurar. Mini mülakatla (her mesajda tek soru) markanın özünü, hedef kitlesini, dilini, renklerini, tipografisini, logo kullanımını, görsel dilini ve kanal kurallarını çıkarır ve bunları Claude'un her sohbette tanıyacağı modüler bir skill klasörüne döker. Kiti günceller, kitle Canva ya da başka araçlarda tasarım ve metin ürettirir, çıkan işi kurallara göre denetler ve kitten tek sayfalık bir marka rehberi (HTML) üretir. Şu isteklerde kullan: "marka kiti kur", "brand kit", "marka kılavuzu hazırla", "markamı Claude'a öğret", "kurumsal kimlik", "renk paleti ve font seç", "marka kitimi güncelle", "markama uygun tasarım yap", "bu tasarım markaya uygun mu", "/ecinaro-marka-kiti".
+name: ecinaro-ile-marka-kiti-olustur
+description: Detaylı bir marka kiti kurar. Mini mülakatla (her mesajda tek soru) markanın özünü, hedef kitlesini, dilini, renklerini, tipografisini, logo kullanımını, görsel dilini ve kanal kurallarını çıkarır ve bunları Claude'un her sohbette tanıyacağı modüler bir skill klasörüne döker. Kiti günceller, kitle Canva ya da başka araçlarda tasarım ve metin ürettirir, çıkan işi kurallara göre denetler ve kitten tek sayfalık bir marka rehberi (HTML) üretir. Şu isteklerde kullan: "marka kiti kur", "brand kit", "marka kılavuzu hazırla", "markamı Claude'a öğret", "kurumsal kimlik", "renk paleti ve font seç", "marka kitimi güncelle", "markama uygun tasarım yap", "bu tasarım markaya uygun mu", "/ecinaro-ile-marka-kiti-olustur".
 ---
 
-# ecinaro-marka-kiti
+# ecinaro-ile-marka-kiti-olustur
 
 Bu skill bir **kurucu**. Kendisi bir marka kiti değil. Kullanıcının markası için detaylı bir marka kiti kurar, onu ayrı bir skill olarak paketler, sonra o kitle iş üretir ve denetler.
 
