@@ -69,8 +69,8 @@ Canva Teams ya da Enterprise kullanıyorsanız yöneticinin Canva Admin panelind
 **Claude Code:**
 
 ```bash
-git clone https://github.com/ecinaro/brainlab-canva-marka-kiti.git
-cp -r brainlab-canva-marka-kiti/brainlab-canva-marka-kiti ~/.claude/skills/
+git clone https://github.com/spicy-the-spicy/ecinaro-canva-marka-kiti.git
+cp -r ecinaro-canva-marka-kiti/brainlab-canva-marka-kiti ~/.claude/skills/
 ```
 
 Windows'ta hedef klasör `%USERPROFILE%\.claude\skills\` olur. Claude Code'u yeniden başlatın.
