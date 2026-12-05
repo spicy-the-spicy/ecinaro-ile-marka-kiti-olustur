@@ -6,32 +6,65 @@ Bu skill markanız için **detaylı bir marka kiti** kurar. Bunu dev bir PDF ola
 
 30 Günde Claude serisinin 7. günü için hazırlandı.
 
-## Kurulan kit
+## Bir marka kitinin içinde ne olur?
+
+Skill marka kitini 5 katmanda kurar. Her katman bir soruya cevap verir:
+
+| Katman | Cevap verdiği soru | Dosyalar |
+|---|---|---|
+| 1. Strateji | Biz kimiz, kime konuşuyoruz? | `marka-ozu.md` (amaç, vizyon, değerler, konumlandırma, kişilik, hikaye, marka mimarisi), `hedef-kitle.md` (ana ve ikincil kitle, itirazlar ve cevaplar, müşteri yolculuğu) |
+| 2. Mesaj | Ne söylüyoruz? | `mesaj-cercevesi.md` (değer önerisi, slogan, asansör konuşması, ana mesajlar, içerik sütunları, 25/50/100 kelimelik tanıtım metinleri, SSS) |
+| 3. Sözel kimlik | Nasıl söylüyoruz? | `dil-kurallari.md` (ses, kanala göre ton, kelime listesi, yasaklar, CTA, örnekler), `yazim-kilavuzu.md` (büyük-küçük harf, sayı, tarih, para, noktalama, emoji, hashtag) |
+| 4. Görsel kimlik | Nasıl görünüyoruz? | `gorsel-kurallar.md` (renk rolleri HEX ve RGB, kontrast, tipografi, tip ölçeği, boşluk, grid), `logo-kullanimi.md` (sürümler, boşluk alanı, en küçük boyut, profil fotoğrafı, ortak marka, yanlış kullanım), `gorsel-dil.md` (fotoğraf, ikon, grafik öğe, veri görselleştirme, AI görsel tarifi) |
+| 5. Uygulama ve yönetim | Nerede, kim, nasıl değiştirir? | `kanal-kurallari.md` (ölçüler, sosyal profil standardı, kanal kuralları), `yonetim.md` (sahiplik, onay, dosya yerleri, sürüm), `degisiklik-gunlugu.md`, `varliklar/` |
+
+Markanız gerektiriyorsa üstüne **modüller** eklenir:
+
+| Modül | İçinde ne var |
+|---|---|
+| `hareket-ve-video.md` | Açılış ve kapanış, altyazı, müzik, geçişler, logo animasyonu |
+| `sablonlar.md` | Şablon listesi, değişebilen ve kilitli alanlar |
+| `baski-ve-ambalaj.md` | CMYK ve Pantone, kağıt, taşma payı, ambalajda zorunlu bilgiler |
+| `dijital-arayuz.md` | Buton ve bağlantı renkleri, form ve hata mesajları, e-posta imzası |
+| `musteri-iletisimi.md` | Cevap ilkeleri, hazır cevaplar, şikayet ve kriz dili |
+| `yasal-kullanim.md` | Marka adı yazımı, tescil işareti, iş birliği ve AI etiketi (hukuki tavsiye değildir) |
+
+### Üç seviye
+
+| Seviye | Süre | İçerik |
+|---|---|---|
+| Hızlı | 5-10 dk | `SKILL.md`, `dil-kurallari.md`, `gorsel-kurallar.md`, `degisiklik-gunlugu.md`, `varliklar/` |
+| Standart (önerilen) | 25-35 dk | 5 katmanın tamamı |
+| Kapsamlı | 35-50 dk | Standart + en az 1 modül |
+
+Skill marka türüne göre modül önerir (kişisel marka, kafe, e-ticaret, SaaS, ajans, etkinlik). Hızlı kit sonradan standarda, standart kit kapsamlıya büyütülebilir.
 
 ```text
 markaniz-marka-kiti/
 ├── SKILL.md               # harita: hangi işte hangi dosya okunur
-├── marka-ozu.md           # amaç, vizyon, değerler, konumlandırma, kişilik, hikaye
-├── hedef-kitle.md         # ana ve ikincil kitle, itirazlar, persona
-├── dil-kurallari.md       # ses, kanala göre ton, kelime listesi, yasaklar, CTA, örnekler
-├── gorsel-kurallar.md     # renk rolleri (HEX, RGB), kontrast, tipografi, tip ölçeği, boşluk, grid
-├── logo-kullanimi.md      # sürümler, boşluk alanı, en küçük boyut, yanlış kullanımlar
-├── gorsel-dil.md          # fotoğraf, ikon, grafik öğeler, yasaklar, AI görsel tarifi
-├── kanal-kurallari.md     # Instagram, LinkedIn, sunum, baskı, e-posta: ölçü ve kural
-├── degisiklik-gunlugu.md  # tarihli değişiklik kaydı
+├── marka-ozu.md
+├── hedef-kitle.md
+├── mesaj-cercevesi.md
+├── dil-kurallari.md
+├── yazim-kilavuzu.md
+├── gorsel-kurallar.md
+├── logo-kullanimi.md
+├── gorsel-dil.md
+├── kanal-kurallari.md
+├── yonetim.md
+├── degisiklik-gunlugu.md
+├── [modüller]             # sadece seçilenler
 ├── marka-rehberi.html     # betikle üretilen tek sayfalık rehber
 └── varliklar/             # logolar, örnek tasarımlar ve her birinin nerede kullanıldığı
 ```
 
-Neden klasör? 40 sayfalık bir PDF'i sohbete attığınızda Claude story başlığı yazarken kartvizit ölçülerini de okur ve asıl kural kalabalıkta kaybolur. Klasörde Claude önce haritaya bakar ve sadece o işin dosyasını açar. Yarın bir kural değişirse de sadece tek bir satır değişir.
-
-Zamanınız azsa **hızlı kit** kurulur: SKILL.md, dil-kurallari.md, gorsel-kurallar.md, degisiklik-gunlugu.md ve varliklar/. Hızlı kit sonradan detaylı kite büyütülebilir.
+Neden klasör? 40 sayfalık bir PDF'i sohbete attığınızda Claude story başlığı yazarken kartvizit ölçülerini de okur ve asıl kural kalabalıkta kaybolur. Klasörde Claude önce haritaya bakar ve sadece o işin dosyasını açar. Her bilgi tek bir yerde durur. Yarın bir kural değişirse sadece tek bir satır değişir.
 
 ## Skill neler yapıyor?
 
 | Mod | Ne yapar |
 |---|---|
-| **KUR** | 8 aşamalı mülakat (öz, kitle, dil, renk, tipografi, logo, görsel dil, kanallar). Her mesajda tek soru, her aşama sonunda özet ve onay. Karar veremediğiniz yerde 2-3 seçenek önerir. |
+| **KUR** | Önce seviyeyi seçtirir, sonra 11 aşamalı mülakat yapar (öz, kitle, mesaj, dil, yazım, renk, tipografi, logo, görsel dil, kanallar ve yönetim, modüller). Her mesajda tek soru, her aşama sonunda özet ve onay. Karar veremediğiniz yerde 2-3 seçenek önerir. |
 | **GÜNCELLE** | Sadece ilgili satırı değiştirir, çelişkiyi size sorar, günlüğe yazar. |
 | **UYGULA** | Kitle tasarım ve metin üretir. Canva bağlıysa Canva'da, değilse brief olarak verir. |
 | **DENETLE** | Kiti ya da bir tasarımı kontrol listesiyle denetler. |
@@ -41,14 +74,16 @@ Zamanınız azsa **hızlı kit** kurulur: SKILL.md, dil-kurallari.md, gorsel-kur
 
 | Yol | Ne yapar |
 |---|---|
-| `ecinaro-ile-marka-kiti-olustur/SKILL.md` | Kurucu skill ve 5 mod |
-| `ecinaro-ile-marka-kiti-olustur/references/mulakat-akisi.md` | 8 aşamalı soru bankası (49 soru), hızlı ve detaylı kit için bitiş şartı |
+| `ecinaro-ile-marka-kiti-olustur/SKILL.md` | Kurucu skill, 5 katman, 3 seviye ve 5 mod |
+| `ecinaro-ile-marka-kiti-olustur/references/marka-kiti-anatomisi.md` | Bir marka kitinin içinde ne olur: katmanlar, modüller, marka türüne göre öneriler |
+| `ecinaro-ile-marka-kiti-olustur/references/mulakat-akisi.md` | 11 aşamalı soru bankası (67 numaralı soru ve 18 modül sorusu), seviyeye göre bitiş şartı |
 | `ecinaro-ile-marka-kiti-olustur/references/tasarim-ilkeleri.md` | Renk rolleri, 60-30-10, kontrast, font eşleştirme, tip ölçeği, boşluk, logo ve ton ilkeleri |
-| `ecinaro-ile-marka-kiti-olustur/references/dosya-sablonlari.md` | Kitin 10 dosyası için doldurulacak şablonlar |
+| `ecinaro-ile-marka-kiti-olustur/references/dosya-sablonlari.md` | Hangi dosya hangi seviyede, şablon dizini ve doldurma kuralları |
+| `ecinaro-ile-marka-kiti-olustur/references/sablonlar/` | 19 dosya şablonu: 13 çekirdek dosya ve 6 modül |
 | `ecinaro-ile-marka-kiti-olustur/references/uygulama-akisi.md` | Marka brief kalıbı, Canva bağlayıcısı, diğer araçlar, ölçü tablosu, prompt kalıpları |
-| `ecinaro-ile-marka-kiti-olustur/references/kalite-kontrol.md` | Kit için 12, tasarım için 9 kırmızı ve 8 sarı maddelik liste |
-| `ecinaro-ile-marka-kiti-olustur/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
-| `ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti/` | Bitmiş detaylı **örnek** kit. Yaprak Kahve kurgusal bir markadır. |
+| `ecinaro-ile-marka-kiti-olustur/references/kalite-kontrol.md` | Kit için 21 madde, tasarım için 11 kırmızı ve 8 sarı madde |
+| `ecinaro-ile-marka-kiti-olustur/references/ornek-diyalog.md` | Kurma, kapsamlıya büyütme ve üretim için örnek konuşma |
+| `ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti/` | Bitmiş kapsamlı **örnek** kit (2 modüllü). Yaprak Kahve kurgusal bir markadır. |
 | `ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py` | Kiti doğrular |
 | `ecinaro-ile-marka-kiti-olustur/scripts/kit_rehber.py` | Kitten HTML marka rehberi üretir |
 | `ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
@@ -88,7 +123,7 @@ Elinizde ne varsa yükleyin: logo, eski broşür, beğendiğiniz tasarımlar, si
 Markam için detaylı bir marka kiti kuralım.
 ```
 
-Skill önce örneklerden gördüğünü özetler, sonra 8 aşamada her mesajda tek soru sorar. Sonunda klasörü üretir, doğrular, rehberi çıkarır ve zip yapar. Bu zip'i ayrı bir skill olarak yüklediğinizde Claude her sohbette markanızı tanır.
+Skill önce seviyeyi ve marka türünü sorar, örneklerden gördüğünü özetler, sonra aşama aşama her mesajda tek soru sorar. Sonunda klasörü üretir, doğrular, rehberi çıkarır ve zip yapar. Bu zip'i ayrı bir skill olarak yüklediğinizde Claude her sohbette markanızı tanır.
 
 ### Kitle üretmek
 ```text
@@ -110,22 +145,23 @@ Bu tasarım markamıza uygun mu? [link ya da görsel]
 Python 3.8+ yeterli, ek paket gerekmez.
 
 ```bash
-# kiti doğrula (hızlı kit için --hizli)
-python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py markaniz-marka-kiti
+# kiti doğrula (--seviye hizli | standart | kapsamli, varsayılan standart)
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py markaniz-marka-kiti --seviye standart
 
 # tek sayfalık HTML rehber üret
 python ecinaro-ile-marka-kiti-olustur/scripts/kit_rehber.py markaniz-marka-kiti
 
-# zip yap (önce doğrular, hata varsa paketlemez)
-python ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py markaniz-marka-kiti --cikti dist
+# zip yap (önce aynı seviyede doğrular, hata varsa paketlemez)
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_paketle.py markaniz-marka-kiti --seviye standart --cikti dist
 ```
 
-Doğrulayıcı şunlara bakar: skill adı ve açıklama kuralları, kit türüne göre eksik dosya, her dosyadaki zorunlu başlıklar, haritanın her dosyayı anması, doldurulmamış `{{...}}` alanları, `BELİRSİZ` alanlar, 6 haneli HEX, HEX ile RGB uyumu, tabloda olmayan renk, metin rengi ile zeminin kontrastı, vurgu rengi için "sadece büyük yazı" notu, varlık listesinde adı geçen dosyalar ve tarihli günlük kaydı.
+Doğrulayıcı şunlara bakar: skill adı ve açıklama kuralları, seviyeye göre eksik dosya, kapsamlı kitte en az 1 modül, her dosyadaki zorunlu başlıklar, haritanın her dosyayı anması, doldurulmamış `{{...}}` alanları, `BELİRSİZ` alanlar, 6 haneli HEX, HEX ile RGB uyumu, tabloda olmayan renk, metin rengi ile zeminin kontrastı, vurgu rengi için "sadece büyük yazı" notu, varlık listesinde adı geçen dosyalar ve tarihli günlük kaydı.
 
 Örnek kiti denemek için:
 ```bash
-python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti
+python ecinaro-ile-marka-kiti-olustur/scripts/kit_dogrula.py ecinaro-ile-marka-kiti-olustur/references/ornek-kit/yaprak-kahve-marka-kiti --seviye kapsamli
 ```
+Beklenen sonuç: 0 hata, 5 uyarı. Uyarılar örnekte bilerek bırakılan `BELİRSİZ` alanlardır (matbaadan alınacak CMYK kodları, 100 kelimelik tanıtım metni, emoji kararı).
 Örnek kitte harita `SKILL.ornek.md` adıyla durur. Kurucu skill'in içinde ikinci bir skill gibi görünmesin diye böyle. Paketlemek isterseniz kopyasında adını `SKILL.md` yapın.
 
 ## Sınırlar

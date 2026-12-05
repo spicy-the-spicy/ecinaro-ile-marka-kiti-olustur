@@ -2,8 +2,9 @@
 """Marka kiti klasörünü doğrular.
 
 Kullanım:
-    python kit_dogrula.py <kit-klasoru>                  # detaylı kit
-    python kit_dogrula.py <kit-klasoru> --hizli          # hızlı kit
+    python kit_dogrula.py <kit-klasoru>                    # standart kit
+    python kit_dogrula.py <kit-klasoru> --seviye hizli     # hızlı kit (--hizli da olur)
+    python kit_dogrula.py <kit-klasoru> --seviye kapsamli  # standart + en az 1 modül
     python kit_dogrula.py <skill-klasoru> --sadece-frontmatter
 
 Sadece Python standart kütüphanesi kullanır.
@@ -16,17 +17,31 @@ import sys
 from pathlib import Path
 
 HIZLI_DOSYALAR = ["dil-kurallari.md", "gorsel-kurallar.md", "degisiklik-gunlugu.md"]
-DETAYLI_DOSYALAR = HIZLI_DOSYALAR + [
-    "marka-ozu.md", "hedef-kitle.md", "logo-kullanimi.md", "gorsel-dil.md", "kanal-kurallari.md",
+STANDART_DOSYALAR = HIZLI_DOSYALAR + [
+    "marka-ozu.md", "hedef-kitle.md", "mesaj-cercevesi.md", "yazim-kilavuzu.md",
+    "logo-kullanimi.md", "gorsel-dil.md", "kanal-kurallari.md", "yonetim.md",
+]
+MODULLER = [
+    "hareket-ve-video.md", "sablonlar.md", "baski-ve-ambalaj.md",
+    "dijital-arayuz.md", "musteri-iletisimi.md", "yasal-kullanim.md",
 ]
 ZORUNLU_BASLIKLAR = {
     "marka-ozu.md": ["Amaç", "Değerler", "Konumlandırma", "Kişilik"],
-    "hedef-kitle.md": ["Ana kitle"],
-    "dil-kurallari.md": ["Ses", "Yasak kelimeler", "CTA"],
+    "hedef-kitle.md": ["Ana kitle", "İtirazlar ve cevaplar"],
+    "mesaj-cercevesi.md": ["Değer önerisi", "Ana mesajlar", "İçerik sütunları", "Tanıtım metinleri"],
+    "dil-kurallari.md": ["Ses", "Kanala göre ton", "Yasak kelimeler", "CTA"],
+    "yazim-kilavuzu.md": ["Büyük ve küçük harf", "Sayı ve tarih", "Noktalama"],
     "gorsel-kurallar.md": ["Renkler", "Yazı tipleri", "Boşluk ve hizalama"],
     "logo-kullanimi.md": ["Sürümler", "Boşluk alanı", "En küçük boyut", "Yanlış kullanım"],
     "gorsel-dil.md": ["Kullanılır", "Kullanılmaz"],
     "kanal-kurallari.md": ["Ölçüler"],
+    "yonetim.md": ["Sahiplik ve onay", "Dosyaların yeri"],
+    "hareket-ve-video.md": ["Açılış ve kapanış", "Altyazı"],
+    "sablonlar.md": ["Şablon listesi"],
+    "baski-ve-ambalaj.md": ["Baskı renkleri"],
+    "dijital-arayuz.md": ["Etkileşim renkleri"],
+    "musteri-iletisimi.md": ["Cevap ilkeleri", "Şikayet", "Kriz"],
+    "yasal-kullanim.md": ["Marka adı yazımı"],
 }
 SKILL_ADLARI = ["SKILL.md", "SKILL.ornek.md"]
 AD_DESENI = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -187,12 +202,20 @@ def frontmatter_kontrol(klasor, r):
     return govde
 
 
-def kit_kontrol(klasor, govde, hizli, r):
-    beklenen = HIZLI_DOSYALAR if hizli else DETAYLI_DOSYALAR
-    r.bilgi(f"Kit turu: {'hizli' if hizli else 'detayli'}")
+def kit_kontrol(klasor, govde, seviye, r):
+    beklenen = HIZLI_DOSYALAR if seviye == "hizli" else STANDART_DOSYALAR
+    r.bilgi(f"Kit seviyesi: {seviye}")
     for ad in beklenen:
         if not (klasor / ad).exists():
-            r.hata(f"{ad} yok")
+            r.hata(f"{ad} yok ({seviye} kitte zorunlu)")
+    moduller = [m for m in MODULLER if (klasor / m).exists()]
+    r.bilgi("Moduller: " + (", ".join(moduller) if moduller else "yok"))
+    if seviye == "kapsamli" and not moduller:
+        r.hata("kapsamli kitte en az 1 modul olmali: " + ", ".join(MODULLER))
+    bilinen = set(STANDART_DOSYALAR) | set(MODULLER)
+    for p in sorted(klasor.glob("*.md")):
+        if p.name not in bilinen and p.name not in SKILL_ADLARI:
+            r.bilgi(f"{p.name} standart bir kit dosyasi degil, ek dosya sayildi")
     varliklar = klasor / "varliklar"
     if not varliklar.is_dir():
         r.hata("varliklar/ klasoru yok")
@@ -292,10 +315,14 @@ def varlik_kontrol(varliklar, r):
 def main():
     ap = argparse.ArgumentParser(description="Marka kiti klasorunu dogrular.")
     ap.add_argument("klasor")
-    ap.add_argument("--hizli", action="store_true", help="Hizli kit (4 parca) olarak kontrol et")
+    ap.add_argument("--seviye", choices=["hizli", "standart", "kapsamli"], default="standart",
+                    help="Kit seviyesi (varsayilan: standart)")
+    ap.add_argument("--hizli", action="store_true", help="--seviye hizli ile ayni")
     ap.add_argument("--sadece-frontmatter", action="store_true",
                     help="Sadece SKILL.md frontmatter kurallarini kontrol et")
     args = ap.parse_args()
+    if args.hizli:
+        args.seviye = "hizli"
     klasor = Path(args.klasor).resolve()
     if not klasor.is_dir():
         print(f"[HATA ] klasor bulunamadi: {klasor}")
@@ -304,7 +331,7 @@ def main():
     print(f"Kontrol: {klasor}\n")
     govde = frontmatter_kontrol(klasor, r)
     if not args.sadece_frontmatter:
-        kit_kontrol(klasor, govde, args.hizli, r)
+        kit_kontrol(klasor, govde, args.seviye, r)
     r.yazdir()
     return 1 if r.hatalar else 0
 

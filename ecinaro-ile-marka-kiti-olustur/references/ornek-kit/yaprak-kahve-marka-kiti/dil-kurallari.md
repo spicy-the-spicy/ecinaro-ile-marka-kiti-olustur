@@ -1,6 +1,6 @@
 # Dil kuralları
 
-> ÖRNEK KİT, kurgusal marka.
+> ÖRNEK KİT, kurgusal marka. Yazım kuralları (büyük harf, sayı, emoji) `yazim-kilavuzu.md` içinde.
 
 ## Ses
 - 3 kelimeyle: sakin, usta işi, sıcak
@@ -8,17 +8,16 @@
 - Ton eksenleri: resmi-samimi ortada, ciddi-esprili ciddiye yakın, sade-süslü sade, mesafeli-sıcak sıcak
 
 ## Kanala göre ton
-| Kanal | Ton | Not |
+| Kanal ya da durum | Ton | Not |
 |---|---|---|
 | Instagram | biraz daha samimi | kısa, tek fikir, tat notu öne çıkar |
 | E-posta bülteni | net ve bilgilendirici | çiftliğin hikayesi 3-4 cümle |
 | LinkedIn | sade ve iş odaklı | ofis aboneliği, rakam ve fayda |
+| Şikayet ya da kriz | sakin, özür dileyen, çözüm odaklı | ayrıntı `musteri-iletisimi.md` içinde |
 
-## Cümle ve yazım
+## Cümle
 - Cümle başına en fazla 15 kelime, tek fikir.
-- Başlık yazımı: tamamı küçük harf. Büyük harf sadece etiketlerde.
-- Emoji: BELİRSİZ: kullanıcı emoji tercihini söylemedi, şimdilik kullanma.
-- Ünlem: kullanılmaz.
+- Paragraf en fazla 4 cümle.
 - Kahve tarifi her zaman şu sırayla yazılır: ülke, işleme yöntemi, tat notu.
 
 ## Kelime listesi
@@ -39,11 +38,8 @@
 ## CTA
 - Ana CTA: "Aboneliği başlat"
 - İkincil CTA: "Bu ayın çekirdeği"
-- Her tasarımda tek CTA. İki ayrı eylem istenmez.
+- Her işte tek CTA. İki ayrı eylem istenmez.
 - Kullanılmayacak CTA kalıpları: "hemen tıkla", "son şans", "kaçırma"
-
-## Slogan
-her ay başka bir yaprak
 
 ## Örnekler
 | Bizim gibi değil | Bizim gibi |

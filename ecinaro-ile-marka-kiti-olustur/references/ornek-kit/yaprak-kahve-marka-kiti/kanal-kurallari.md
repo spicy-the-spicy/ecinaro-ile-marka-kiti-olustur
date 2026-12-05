@@ -10,6 +10,14 @@
 | Baskı | A5 broşür | 148 x 210 mm | iki yüz |
 | E-posta | bülten başlık görseli | 1200 x 600 px | metin görselin içine yazılmaz |
 
+Baskı ayrıntıları `baski-ve-ambalaj.md` içinde.
+
+## Sosyal profil standardı
+- Profil fotoğrafı: yaprak simgesi (`logo-kullanimi.md`)
+- Bio: "her ay başka bir yaprak. tek çiftlik, taze kavrum, kapınızda."
+- Link: abonelik sayfası
+- Öne çıkanlar: Bu ay, Demleme, SSS
+
 ## Instagram story
 - Başlık ve tek alt satır.
 - CTA alttaki güvenli alanın üstünde.

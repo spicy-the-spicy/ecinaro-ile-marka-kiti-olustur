@@ -18,6 +18,12 @@ Logonun çevresinde en az simgenin (yuvarlak yaprak) yarı genişliği kadar bo�
 ## Yerleşim
 Sağ alt köşe, kenar boşluğunun içinde. Genişliği kısa kenarın yaklaşık %25-30'u.
 
+## Profil fotoğrafı ve favicon
+Sadece yuvarlak yaprak simgesi, orman yeşili zemin üstünde krem renkte, ortada.
+
+## Ortak marka
+İş birliğinde iki logo aynı yükseklikte yan yana durur, arada ince bir dikey çizgi olur.
+
 ## Yanlış kullanım
 - Esnetmek ya da oranını bozmak
 - Döndürmek

@@ -23,11 +23,20 @@ import kit_dogrula as kd  # noqa: E402
 SIRA = [
     ("marka-ozu.md", "Marka özü"),
     ("hedef-kitle.md", "Hedef kitle"),
+    ("mesaj-cercevesi.md", "Mesaj çerçevesi"),
     ("dil-kurallari.md", "Dil kuralları"),
+    ("yazim-kilavuzu.md", "Yazım kılavuzu"),
     ("gorsel-kurallar.md", "Görsel kurallar"),
     ("logo-kullanimi.md", "Logo kullanımı"),
     ("gorsel-dil.md", "Görsel dil"),
     ("kanal-kurallari.md", "Kanal kuralları"),
+    ("hareket-ve-video.md", "Hareket ve video"),
+    ("sablonlar.md", "Şablonlar"),
+    ("baski-ve-ambalaj.md", "Baskı ve ambalaj"),
+    ("dijital-arayuz.md", "Dijital arayüz"),
+    ("musteri-iletisimi.md", "Müşteri iletişimi"),
+    ("yasal-kullanim.md", "Yasal kullanım"),
+    ("yonetim.md", "Yönetim"),
     ("degisiklik-gunlugu.md", "Değişiklik günlüğü"),
 ]
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp"}
