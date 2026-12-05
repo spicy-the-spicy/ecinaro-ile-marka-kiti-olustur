@@ -25,11 +25,13 @@ def main():
     ap.add_argument("--dogrulamadan", action="store_true", help="Dogrulamayi atla")
     ap.add_argument("--sadece-frontmatter", action="store_true",
                     help="Kit degil, normal skill paketleniyorsa")
+    ap.add_argument("--hizli", action="store_true", help="Hizli kit olarak dogrula")
     args = ap.parse_args()
 
     klasor = Path(args.klasor).resolve()
     if not (klasor / "SKILL.md").exists():
-        print(f"[HATA]  {klasor} icinde SKILL.md yok")
+        print(f"[HATA]  {klasor} icinde SKILL.md yok. Ornek kitte harita SKILL.ornek.md adiyla durur,")
+        print("        paketlemeden once kopyasinda adini SKILL.md yap.")
         return 1
 
     if not args.dogrulamadan:
@@ -37,6 +39,8 @@ def main():
         komut = [sys.executable, str(dogrulayici), str(klasor)]
         if args.sadece_frontmatter:
             komut.append("--sadece-frontmatter")
+        if args.hizli:
+            komut.append("--hizli")
         sonuc = subprocess.run(komut)
         if sonuc.returncode != 0:
             print("\nDogrulama kaldi, paketlenmedi. Hatalari duzelt ya da --dogrulamadan kullan.")

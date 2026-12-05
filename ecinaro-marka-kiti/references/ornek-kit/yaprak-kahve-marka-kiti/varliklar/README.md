@@ -9,4 +9,4 @@
 | ornek-brosur.png | A5 broşür ön yüzü | broşür üretirken referans |
 | ornek-story.png | 1080 x 1920 story | story üretirken referans |
 
-Örnekler kopyalanmaz, sadece ton ve düzen için referanstır.
+Örnek tasarımlar kopyalanmaz, sadece ton ve düzen için referanstır.

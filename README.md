@@ -1,63 +1,62 @@
 # ecinaro marka kiti
 
-Claude'a Canva'yı bağlamak tek başına yetmez. "Bana bir indirim story'si yap" yazdığınızda gelen tasarım, internette gördüğümüz binlerce tasarımın ortalamasıdır. Sorun Canva'da değil, Claude'un sizin markanızı tanımamasında.
+Claude'a "bana bir story yap" dediğinizde gelen iş, internette gördüğümüz binlerce tasarımın ortalamasıdır. Canva'yı ya da başka bir aracı bağlamak bunu hızlandırır ama düzeltmez. Çünkü Claude sizin markanızı tanımıyor.
 
-Bu skill markanızı Claude'a **dev bir PDF yerine küçük bir klasörle** öğretir. Klasörü de elle yazdırmaz: Claude size her mesajda tek soru sorarak mini bir mülakat yapar, cevapları dosyalara ayırır ve sonunda bunu kendi marka kiti skill'iniz olarak paketler. Sonra Canva'dan ne isterseniz o kurallarla üretilir.
+Bu skill markanız için **detaylı bir marka kiti** kurar. Bunu dev bir PDF olarak değil, Claude'un her sohbette tanıyacağı küçük bir klasör olarak yapar. Klasörü de elle yazdırmaz: Claude size her mesajda tek soru sorarak aşamalı bir mülakat yapar ve cevapları dosyalara ayırır. Sonunda bu klasörü kendi marka kiti skill'iniz olarak paketler ve tek sayfalık bir marka rehberi çıkarır.
 
 30 Günde Claude serisinin 7. günü için hazırlandı.
 
-## Neden klasör?
-
-40 sayfalık marka PDF'ini sohbete attığınızda iki sorun çıkar. Story başlığı yazarken Claude kartvizit baskı ölçülerini de okur ve asıl kural kalabalıkta kaybolur. Yarın "artık başlıkta büyük harf yok" dediğinizde de koca PDF'i baştan düzenlemeniz gerekir.
-
-Klasörde ise Claude önce haritaya bakar ve sadece o işin dosyasını okur:
+## Kurulan kit
 
 ```text
 markaniz-marka-kiti/
 ├── SKILL.md               # harita: hangi işte hangi dosya okunur
-├── dil-kurallari.md       # hitap, cümle boyu, yasak kelimeler, CTA
-├── gorsel-kurallar.md     # HEX renkler, fontlar, boşluk, hizalama, logo
-└── varliklar/
-    ├── README.md
-    ├── logo-koyu.png
-    ├── logo-acik.png
-    ├── ornek-brosur.png
-    └── ornek-story.png
+├── marka-ozu.md           # amaç, vizyon, değerler, konumlandırma, kişilik, hikaye
+├── hedef-kitle.md         # ana ve ikincil kitle, itirazlar, persona
+├── dil-kurallari.md       # ses, kanala göre ton, kelime listesi, yasaklar, CTA, örnekler
+├── gorsel-kurallar.md     # renk rolleri (HEX, RGB), kontrast, tipografi, tip ölçeği, boşluk, grid
+├── logo-kullanimi.md      # sürümler, boşluk alanı, en küçük boyut, yanlış kullanımlar
+├── gorsel-dil.md          # fotoğraf, ikon, grafik öğeler, yasaklar, AI görsel tarifi
+├── kanal-kurallari.md     # Instagram, LinkedIn, sunum, baskı, e-posta: ölçü ve kural
+├── degisiklik-gunlugu.md  # tarihli değişiklik kaydı
+├── marka-rehberi.html     # betikle üretilen tek sayfalık rehber
+└── varliklar/             # logolar, örnek tasarımlar ve her birinin nerede kullanıldığı
 ```
+
+Neden klasör? 40 sayfalık bir PDF'i sohbete attığınızda Claude story başlığı yazarken kartvizit ölçülerini de okur ve asıl kural kalabalıkta kaybolur. Klasörde Claude önce haritaya bakar ve sadece o işin dosyasını açar. Yarın bir kural değişirse de sadece tek bir satır değişir.
+
+Zamanınız azsa **hızlı kit** kurulur: SKILL.md, dil-kurallari.md, gorsel-kurallar.md, degisiklik-gunlugu.md ve varliklar/. Hızlı kit sonradan detaylı kite büyütülebilir.
+
+## Skill neler yapıyor?
+
+| Mod | Ne yapar |
+|---|---|
+| **KUR** | 8 aşamalı mülakat (öz, kitle, dil, renk, tipografi, logo, görsel dil, kanallar). Her mesajda tek soru, her aşama sonunda özet ve onay. Karar veremediğiniz yerde 2-3 seçenek önerir. |
+| **GÜNCELLE** | Sadece ilgili satırı değiştirir, çelişkiyi size sorar, günlüğe yazar. |
+| **UYGULA** | Kitle tasarım ve metin üretir. Canva bağlıysa Canva'da, değilse brief olarak verir. |
+| **DENETLE** | Kiti ya da bir tasarımı kontrol listesiyle denetler. |
+| **REHBER** | Kitten renk örnekli, kontrast tablolu, logolu tek sayfalık HTML rehber çıkarır. |
 
 ## Bu repoda ne var?
 
 | Yol | Ne yapar |
 |---|---|
-| `ecinaro-marka-kiti/` | Kurucu skill. 4 mod: KUR, GÜNCELLE, CANVA'DA ÜRET, DENETLE |
-| `ecinaro-marka-kiti/references/mulakat-akisi.md` | Soru bankası (22 soru), mülakat kuralları, bitiş şartı |
-| `ecinaro-marka-kiti/references/dosya-sablonlari.md` | 4 dosyanın doldurulacak şablonları |
-| `ecinaro-marka-kiti/references/canva-akisi.md` | Bağlayıcı kurulumu, ölçü tablosu, marka brief kalıbı, prompt kalıpları, dışa aktarma |
-| `ecinaro-marka-kiti/references/kalite-kontrol.md` | 8 kırmızı, 8 sarı maddelik denetim listesi |
+| `ecinaro-marka-kiti/SKILL.md` | Kurucu skill ve 5 mod |
+| `ecinaro-marka-kiti/references/mulakat-akisi.md` | 8 aşamalı soru bankası (49 soru), hızlı ve detaylı kit için bitiş şartı |
+| `ecinaro-marka-kiti/references/tasarim-ilkeleri.md` | Renk rolleri, 60-30-10, kontrast, font eşleştirme, tip ölçeği, boşluk, logo ve ton ilkeleri |
+| `ecinaro-marka-kiti/references/dosya-sablonlari.md` | Kitin 10 dosyası için doldurulacak şablonlar |
+| `ecinaro-marka-kiti/references/uygulama-akisi.md` | Marka brief kalıbı, Canva bağlayıcısı, diğer araçlar, ölçü tablosu, prompt kalıpları |
+| `ecinaro-marka-kiti/references/kalite-kontrol.md` | Kit için 12, tasarım için 9 kırmızı ve 8 sarı maddelik liste |
 | `ecinaro-marka-kiti/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
-| `ecinaro-marka-kiti/scripts/kit_dogrula.py` | Kiti doğrular: frontmatter, eksik dosya, doldurulmamış alan, HEX, renk kontrastı |
+| `ecinaro-marka-kiti/references/ornek-kit/yaprak-kahve-marka-kiti/` | Bitmiş detaylı **örnek** kit. Yaprak Kahve kurgusal bir markadır. |
+| `ecinaro-marka-kiti/scripts/kit_dogrula.py` | Kiti doğrular |
+| `ecinaro-marka-kiti/scripts/kit_rehber.py` | Kitten HTML marka rehberi üretir |
 | `ecinaro-marka-kiti/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
-| `ornek-kit/yaprak-kahve-marka-kiti/` | **Örnek** bitmiş kit. Yaprak Kahve kurgusal bir markadır |
+| `ornek-rehber/yaprak-kahve-marka-rehberi.html` | Örnek kitten üretilmiş rehber. İndirip tarayıcıda açın. |
 
 ## Kurulum
 
-### 1. Canva bağlayıcısını açın
-
-**claude.ai (web, masaüstü, mobil):** Settings (ya da Customize) > Connectors > Canva > Connect. Canva hesabınızla giriş yapın. Sohbette `+` menüsünden Canva'yı açın.
-
-**Claude Code:**
-
-```bash
-claude mcp add --transport http canva https://mcp.canva.com/mcp
-```
-
-Sonra Claude Code içinde `/mcp` yazıp Canva için giriş yapın.
-
-Canva Teams ya da Enterprise kullanıyorsanız yöneticinin Canva Admin panelinde üçüncü parti AI bağlayıcılarına izin vermiş olması gerekir.
-
-### 2. Skill'i yükleyin
-
-**claude.ai:**
+### claude.ai
 1. Ayarlarda kod yürütmenin (Code execution and file creation) açık olduğundan emin olun.
 2. Bu repoyu indirin (Code > Download ZIP) ve açın.
 3. `ecinaro-marka-kiti` klasörünü zip'leyin. Ya da hazır betiği kullanın:
@@ -66,79 +65,75 @@ Canva Teams ya da Enterprise kullanıyorsanız yöneticinin Canva Admin panelind
    ```
 4. Customize > Skills > Upload skill ile `ecinaro-marka-kiti.zip` dosyasını yükleyin ve açın.
 
-**Claude Code:**
-
+### Claude Code
 ```bash
 git clone https://github.com/spicy-the-spicy/ecinaro-marka-kiti.git
 cp -r ecinaro-marka-kiti/ecinaro-marka-kiti ~/.claude/skills/
 ```
-
 Windows'ta hedef klasör `%USERPROFILE%\.claude\skills\` olur. Claude Code'u yeniden başlatın.
+
+### Canva (isteğe bağlı)
+Kitle Canva'da tasarım üretmek isterseniz:
+- **claude.ai:** Settings (ya da Customize) > Connectors > Canva > Connect.
+- **Claude Code:** `claude mcp add --transport http canva https://mcp.canva.com/mcp`, sonra `/mcp` ile giriş.
 
 Claude'daki menü adları sürüme göre değişebilir. Bulamazsanız ayarlarda "Skills" ya da "Connectors" arayın.
 
 ## Kullanım
 
-### Kit kurmak (KUR)
-
-Elinizde ne varsa yükleyin: logo, eski broşür, beğendiğiniz bir story, eski marka PDF'i. Sonra:
-
-```text
-Markam için marka kiti kuralım.
-```
-
-Skill önce örneklerden gördüğünü özetler, sonra her mesajda tek soru sorar. 6-12 sorunun sonunda klasörü üretir, doğrular ve zip yapar. Bu zip'i de ayrı bir skill olarak yükleyin. Artık her sohbette markanızı tanır.
-
-Skill'i yüklemeden denemek isterseniz bu promptu yapıştırabilirsiniz:
+### Kit kurmak
+Elinizde ne varsa yükleyin: logo, eski broşür, beğendiğiniz tasarımlar, sitenizin linki, eski marka PDF'i. Sonra:
 
 ```text
-Seninle markam için modüler bir marka kiti skill'i kuracağız. Tek seferde 20 soru sorma; beni tek tek soru sorarak mini bir mülakata sok. Önce yüklediğim örnek görselleri ve dokümanları incele, gördüğün renkleri, tipografiyi ve dili özetle. Sonra benden eksik bilgileri (hedef kitle, konuşma tonu, yasak kelimeler, kullanılacak ve kullanılmayacak görsel öğeler, ana CTA) her mesajda sadece 1 soru sorarak topla. Mülakat bitince bunları tek bir dev metin yerine şu klasör yapısında üret: SKILL.md (harita), dil-kurallari.md, gorsel-kurallar.md ve varliklar/ listesi. Son adımda bu klasörü Claude skill formatında paketle.
+Markam için detaylı bir marka kiti kuralım.
 ```
 
-### Canva'da üretmek (CANVA'DA ÜRET)
+Skill önce örneklerden gördüğünü özetler, sonra 8 aşamada her mesajda tek soru sorar. Sonunda klasörü üretir, doğrular, rehberi çıkarır ve zip yapar. Bu zip'i ayrı bir skill olarak yüklediğinizde Claude her sohbette markanızı tanır.
 
+### Kitle üretmek
 ```text
-markaniz-marka-kiti skill'ini kullan ve Canva bağlayıcısı üzerinden yeni sezon atölyemiz için 2 sayfalık bir broşür ile 1 Instagram story oluştur. Metin ve görsel kurallarını klasörden oku. Taslaklar hazır olunca önizleme ve Canva düzenleme linkini ver.
+markaniz-marka-kiti skill'ini kullan ve Canva'da aralık kampanyası için bir Instagram story hazırla. Önce metni göster.
 ```
 
-Skill önce metni gösterir, onay alır, sonra Canva'ya HEX kodları, fontlar, boşluk ve yasaklarla birlikte tam bir brief yazar. Tasarım gelince kalite kontrol listesini çalıştırır.
-
-### Kiti güncellemek (GÜNCELLE)
-
+### Güncellemek
 ```text
 Marka kitimizi güncelle: artık başlıklarda büyük harf kullanmıyoruz.
 ```
 
-Sadece ilgili satır değişir. Yeni kural eskisiyle çelişirse skill size sorar.
-
-### Denetlemek (DENETLE)
-
+### Denetlemek
 ```text
-Bu tasarım markamıza uygun mu? [Canva linki ya da görsel]
+Bu tasarım markamıza uygun mu? [link ya da görsel]
 ```
-
-Her madde GEÇTİ, KALDI ya da KONTROL EDİLEMEDİ olarak işaretlenir.
 
 ## Betikler
 
 Python 3.8+ yeterli, ek paket gerekmez.
 
 ```bash
-# kiti doğrula
-python ecinaro-marka-kiti/scripts/kit_dogrula.py ornek-kit/yaprak-kahve-marka-kiti
+# kiti doğrula (hızlı kit için --hizli)
+python ecinaro-marka-kiti/scripts/kit_dogrula.py markaniz-marka-kiti
 
-# kiti zip yap (önce doğrular, hata varsa paketlemez)
-python ecinaro-marka-kiti/scripts/kit_paketle.py ornek-kit/yaprak-kahve-marka-kiti --cikti dist
+# tek sayfalık HTML rehber üret
+python ecinaro-marka-kiti/scripts/kit_rehber.py markaniz-marka-kiti
+
+# zip yap (önce doğrular, hata varsa paketlemez)
+python ecinaro-marka-kiti/scripts/kit_paketle.py markaniz-marka-kiti --cikti dist
 ```
 
-Doğrulayıcı şunlara bakar: `name` küçük harf ve tire mi, `description` 1024 karakteri aşıyor mu, zorunlu dosyalar var mı, doldurulmamış `{{...}}` alanı kaldı mı, HEX kodları 6 haneli mi, `varliklar/README.md` içinde adı geçen dosyalar gerçekten var mı. Ayrıca kitteki renk çiftlerinin kontrast oranını yazar.
+Doğrulayıcı şunlara bakar: skill adı ve açıklama kuralları, kit türüne göre eksik dosya, her dosyadaki zorunlu başlıklar, haritanın her dosyayı anması, doldurulmamış `{{...}}` alanları, `BELİRSİZ` alanlar, 6 haneli HEX, HEX ile RGB uyumu, tabloda olmayan renk, metin rengi ile zeminin kontrastı, vurgu rengi için "sadece büyük yazı" notu, varlık listesinde adı geçen dosyalar ve tarihli günlük kaydı.
+
+Örnek kiti denemek için:
+```bash
+python ecinaro-marka-kiti/scripts/kit_dogrula.py ecinaro-marka-kiti/references/ornek-kit/yaprak-kahve-marka-kiti
+```
+Örnek kitte harita `SKILL.ornek.md` adıyla durur. Kurucu skill'in içinde ikinci bir skill gibi görünmesin diye böyle. Paketlemek isterseniz kopyasında adını `SKILL.md` yapın.
 
 ## Sınırlar
 
-- Skill marka kuralı uydurmaz. Söylemediğiniz alan `BELİRSİZ` olarak işaretlenir.
-- Canva'nın bağlayıcı araç adları ve Claude'un menüleri zamanla değişebilir.
+- Skill marka kuralı uydurmaz. Söylemediğiniz alan `BELİRSİZ` olarak işaretlenir, önerileri dosyaya yazmadan ayrı söyler.
 - Font adı görselden kesin okunamaz. Skill bunu tahmin olarak söyler ve sorar.
-- Skill hiçbir tasarımı sizin onayınız olmadan yayınlamaz ya da paylaşmaz.
+- Canva'nın araç adları ve Claude'un menüleri zamanla değişebilir.
+- Skill hiçbir tasarımı sizin onayınız olmadan yayınlamaz, paylaşmaz ya da göndermez.
 
 ## Lisans
 

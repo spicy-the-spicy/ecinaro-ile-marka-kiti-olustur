@@ -2,7 +2,8 @@
 """Marka kiti klasörünü doğrular.
 
 Kullanım:
-    python kit_dogrula.py <kit-klasoru>
+    python kit_dogrula.py <kit-klasoru>                  # detaylı kit
+    python kit_dogrula.py <kit-klasoru> --hizli          # hızlı kit
     python kit_dogrula.py <skill-klasoru> --sadece-frontmatter
 
 Sadece Python standart kütüphanesi kullanır.
@@ -14,18 +15,30 @@ import re
 import sys
 from pathlib import Path
 
-ZORUNLU_DOSYALAR = ["SKILL.md", "dil-kurallari.md", "gorsel-kurallar.md"]
+HIZLI_DOSYALAR = ["dil-kurallari.md", "gorsel-kurallar.md", "degisiklik-gunlugu.md"]
+DETAYLI_DOSYALAR = HIZLI_DOSYALAR + [
+    "marka-ozu.md", "hedef-kitle.md", "logo-kullanimi.md", "gorsel-dil.md", "kanal-kurallari.md",
+]
+ZORUNLU_BASLIKLAR = {
+    "marka-ozu.md": ["Amaç", "Değerler", "Konumlandırma", "Kişilik"],
+    "hedef-kitle.md": ["Ana kitle"],
+    "dil-kurallari.md": ["Ses", "Yasak kelimeler", "CTA"],
+    "gorsel-kurallar.md": ["Renkler", "Yazı tipleri", "Boşluk ve hizalama"],
+    "logo-kullanimi.md": ["Sürümler", "Boşluk alanı", "En küçük boyut", "Yanlış kullanım"],
+    "gorsel-dil.md": ["Kullanılır", "Kullanılmaz"],
+    "kanal-kurallari.md": ["Ölçüler"],
+}
+SKILL_ADLARI = ["SKILL.md", "SKILL.ornek.md"]
 AD_DESENI = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 HEX_DESENI = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
 YER_TUTUCU = re.compile(r"\{\{[^}]*\}\}")
+TARIH = re.compile(r"\d{4}-\d{2}-\d{2}")
 SATIR_SINIRI = 150
 
 
 class Rapor:
     def __init__(self):
-        self.hatalar = []
-        self.uyarilar = []
-        self.bilgiler = []
+        self.hatalar, self.uyarilar, self.bilgiler = [], [], []
 
     def hata(self, m):
         self.hatalar.append(m)
@@ -37,14 +50,10 @@ class Rapor:
         self.bilgiler.append(m)
 
     def yazdir(self):
-        for m in self.bilgiler:
-            print(f"[BILGI] {m}")
-        for m in self.uyarilar:
-            print(f"[UYARI] {m}")
-        for m in self.hatalar:
-            print(f"[HATA]  {m}")
-        print()
-        print(f"Sonuc: {len(self.hatalar)} hata, {len(self.uyarilar)} uyari")
+        for etiket, liste in (("BILGI", self.bilgiler), ("UYARI", self.uyarilar), ("HATA ", self.hatalar)):
+            for m in liste:
+                print(f"[{etiket}] {m}")
+        print(f"\nSonuc: {len(self.hatalar)} hata, {len(self.uyarilar)} uyari")
         print("GECTI" if not self.hatalar else "KALDI")
 
 
@@ -52,20 +61,22 @@ def oku(yol):
     return yol.read_text(encoding="utf-8-sig")
 
 
+def skill_dosyasi(klasor):
+    for ad in SKILL_ADLARI:
+        if (klasor / ad).exists():
+            return klasor / ad
+    return None
+
+
 def frontmatter_ayikla(metin):
     if not metin.startswith("---"):
         return None, metin
-    parcalar = metin.split("\n")
-    bitis = None
-    for i in range(1, len(parcalar)):
-        if parcalar[i].strip() == "---":
-            bitis = i
-            break
+    satirlar = metin.split("\n")
+    bitis = next((i for i in range(1, len(satirlar)) if satirlar[i].strip() == "---"), None)
     if bitis is None:
         return None, metin
-    alanlar = {}
-    anahtar = None
-    for satir in parcalar[1:bitis]:
+    alanlar, anahtar = {}, None
+    for satir in satirlar[1:bitis]:
         m = re.match(r"^([A-Za-z_-]+):\s*(.*)$", satir)
         if m:
             anahtar = m.group(1)
@@ -75,20 +86,83 @@ def frontmatter_ayikla(metin):
     for k, v in alanlar.items():
         if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
             alanlar[k] = v[1:-1]
-    return alanlar, "\n".join(parcalar[bitis + 1:])
+    return alanlar, "\n".join(satirlar[bitis + 1:])
+
+
+def bolum(metin, baslik):
+    """'## baslik' altındaki metni bir sonraki '## ' başlığına kadar döndürür."""
+    m = re.search(rf"^##\s+{re.escape(baslik)}\s*$(.*?)(?=^##\s|\Z)", metin, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def renkleri_oku(metin):
+    """gorsel-kurallar.md Renkler tablosundan [{rol, ad, hex, rgb}] döndürür."""
+    renkler = []
+    govde = bolum(metin, "Renkler") or ""
+    for satir in govde.splitlines():
+        if not satir.strip().startswith("|"):
+            continue
+        hucreler = [h.strip() for h in satir.strip().strip("|").split("|")]
+        hexler = [h for h in hucreler if re.fullmatch(r"#[0-9A-Fa-f]{6}", h)]
+        if not hexler:
+            continue
+        hex_kod = hexler[0].upper()
+        rgb = None
+        for h in hucreler:
+            m = re.fullmatch(r"(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})", h)
+            if m:
+                rgb = tuple(int(x) for x in m.groups())
+        renkler.append({
+            "rol": hucreler[0],
+            "ad": hucreler[1] if len(hucreler) > 2 and hucreler[1] != hexler[0] else "",
+            "hex": hex_kod,
+            "rgb": rgb,
+        })
+    return renkler
+
+
+def hex_rgb(hex_kod):
+    h = hex_kod.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def goreli_parlaklik(hex_kod):
+    dogrusal = []
+    for c in hex_rgb(hex_kod):
+        c /= 255
+        dogrusal.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * dogrusal[0] + 0.7152 * dogrusal[1] + 0.0722 * dogrusal[2]
+
+
+def kontrast(a, b):
+    la, lb = goreli_parlaklik(a), goreli_parlaklik(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def kontrast_durumu(oran):
+    if oran >= 4.5:
+        return "her boyutta metin"
+    if oran >= 3:
+        return "sadece buyuk yazi"
+    return "metin icin zayif"
+
+
+def rol_bul(renkler, anahtar):
+    return next((r for r in renkler if anahtar in r["rol"].lower()), None)
 
 
 def frontmatter_kontrol(klasor, r):
-    skill = klasor / "SKILL.md"
-    if not skill.exists():
+    skill = skill_dosyasi(klasor)
+    if skill is None:
         r.hata("SKILL.md yok")
         return None
+    if skill.name != "SKILL.md":
+        r.bilgi(f"{skill.name} ornek harita olarak okundu (gercek kitte adi SKILL.md olur)")
     alanlar, govde = frontmatter_ayikla(oku(skill))
     if alanlar is None:
-        r.hata("SKILL.md frontmatter ile baslamiyor (ilk satir '---' olmali)")
+        r.hata(f"{skill.name} frontmatter ile baslamiyor (ilk satir '---' olmali)")
         return None
-    ad = alanlar.get("name", "")
-    aciklama = alanlar.get("description", "")
+    ad, aciklama = alanlar.get("name", ""), alanlar.get("description", "")
     if not ad:
         r.hata("frontmatter: 'name' yok")
     else:
@@ -107,40 +181,41 @@ def frontmatter_kontrol(klasor, r):
             r.hata(f"description 1024 karakteri asiyor ({len(aciklama)})")
         if "<" in aciklama or ">" in aciklama:
             r.hata("description icinde '<' ya da '>' kullanilamaz")
-        if len(aciklama) < 60:
-            r.uyari("description cok kisa, tetik kelimeleri ekle")
+        if len(aciklama) < 80:
+            r.uyari("description cok kisa, tetik ifadeleri ekle")
         r.bilgi(f"name: {ad} | description: {len(aciklama)} karakter")
     return govde
 
 
-def goreli_parlaklik(hex_kod):
-    h = hex_kod.lstrip("#")
-    kanallar = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    dogrusal = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in kanallar]
-    return 0.2126 * dogrusal[0] + 0.7152 * dogrusal[1] + 0.0722 * dogrusal[2]
-
-
-def kontrast(a, b):
-    la, lb = goreli_parlaklik(a), goreli_parlaklik(b)
-    acik, koyu = max(la, lb), min(la, lb)
-    return (acik + 0.05) / (koyu + 0.05)
-
-
-def kit_kontrol(klasor, govde, r):
-    for ad in ZORUNLU_DOSYALAR[1:]:
+def kit_kontrol(klasor, govde, hizli, r):
+    beklenen = HIZLI_DOSYALAR if hizli else DETAYLI_DOSYALAR
+    r.bilgi(f"Kit turu: {'hizli' if hizli else 'detayli'}")
+    for ad in beklenen:
         if not (klasor / ad).exists():
             r.hata(f"{ad} yok")
     varliklar = klasor / "varliklar"
     if not varliklar.is_dir():
         r.hata("varliklar/ klasoru yok")
 
+    kok_md = sorted(p.name for p in klasor.glob("*.md") if p.name not in SKILL_ADLARI)
     if govde is not None:
-        for ad in ("dil-kurallari.md", "gorsel-kurallar.md"):
+        for ad in kok_md:
             if ad not in govde:
-                r.uyari(f"SKILL.md haritasi {ad} dosyasindan bahsetmiyor")
+                r.uyari(f"harita (SKILL.md) {ad} dosyasindan bahsetmiyor")
+        for ad in sorted(set(re.findall(r"`([a-z0-9-]+\.md)`", govde))):
+            if not (klasor / ad).exists():
+                r.uyari(f"harita (SKILL.md) {ad} dosyasini aniyor ama dosya yok")
 
-    md_dosyalar = sorted(klasor.rglob("*.md"))
-    for yol in md_dosyalar:
+    for ad, basliklar in ZORUNLU_BASLIKLAR.items():
+        yol = klasor / ad
+        if not yol.exists():
+            continue
+        metin = oku(yol)
+        for b in basliklar:
+            if bolum(metin, b) is None:
+                r.hata(f"{ad}: '## {b}' basligi yok")
+
+    for yol in sorted(klasor.rglob("*.md")):
         metin = oku(yol)
         goreli = yol.relative_to(klasor).as_posix()
         for m in YER_TUTUCU.finditer(metin):
@@ -148,57 +223,88 @@ def kit_kontrol(klasor, govde, r):
         for i, satir in enumerate(metin.splitlines(), 1):
             if "BELİRSİZ" in satir or "BELIRSIZ" in satir:
                 r.uyari(f"{goreli}:{i} belirsiz alan: {satir.strip()[:80]}")
-        satir_sayisi = len(metin.splitlines())
-        if satir_sayisi > SATIR_SINIRI:
-            r.uyari(f"{goreli} {satir_sayisi} satir, bolmeyi dusun")
+        if len(metin.splitlines()) > SATIR_SINIRI:
+            r.uyari(f"{goreli} {len(metin.splitlines())} satir, bolmeyi dusun")
 
-    gorsel = klasor / "gorsel-kurallar.md"
-    if gorsel.exists():
-        renkler = []
-        for m in HEX_DESENI.finditer(oku(gorsel)):
-            kod = m.group(0)
-            if len(kod) != 7:
-                r.hata(f"gorsel-kurallar.md: HEX '{kod}' 6 haneli olmali (#RRGGBB)")
-            elif kod.upper() not in renkler:
-                renkler.append(kod.upper())
-        if not renkler:
-            r.uyari("gorsel-kurallar.md icinde HEX renk bulunamadi")
-        else:
-            r.bilgi("Renkler: " + ", ".join(renkler))
-            for a, b in itertools.combinations(renkler, 2):
-                oran = kontrast(a, b)
-                durum = "govde metni icin uygun" if oran >= 4.5 else (
-                    "sadece buyuk baslik" if oran >= 3 else "metin icin zayif")
-                r.bilgi(f"Kontrast {a} / {b}: {oran:.2f}:1 ({durum})")
+    gunluk = klasor / "degisiklik-gunlugu.md"
+    if gunluk.exists() and not TARIH.search(oku(gunluk)):
+        r.uyari("degisiklik-gunlugu.md icinde tarihli kayit yok (YYYY-AA-GG)")
 
+    renk_kontrol(klasor, r)
+    varlik_kontrol(varliklar, r)
+
+
+def renk_kontrol(klasor, r):
+    yol = klasor / "gorsel-kurallar.md"
+    if not yol.exists():
+        return
+    metin = oku(yol)
+    for m in HEX_DESENI.finditer(metin):
+        if len(m.group(0)) != 7:
+            r.hata(f"gorsel-kurallar.md: HEX '{m.group(0)}' 6 haneli olmali (#RRGGBB)")
+    renkler = renkleri_oku(metin)
+    if not renkler:
+        r.hata("gorsel-kurallar.md: Renkler tablosunda HEX bulunamadi")
+        return
+    tablo_hexleri = {x["hex"] for x in renkler}
+    for m in HEX_DESENI.finditer(metin):
+        kod = m.group(0).upper()
+        if len(kod) == 7 and kod not in tablo_hexleri:
+            r.uyari(f"gorsel-kurallar.md: {kod} renk tablosunda yok")
+    for x in renkler:
+        etiket = f"{x['rol']} {x['hex']}"
+        if x["rgb"] is None:
+            r.uyari(f"{etiket}: RGB yazilmamis")
+        elif x["rgb"] != hex_rgb(x["hex"]):
+            r.hata(f"{etiket}: RGB {x['rgb']} HEX ile uyusmuyor, dogrusu {hex_rgb(x['hex'])}")
+    r.bilgi("Renkler: " + ", ".join(f"{x['rol']} {x['hex']}" for x in renkler))
+    for a, b in itertools.combinations(renkler, 2):
+        oran = kontrast(a["hex"], b["hex"])
+        r.bilgi(f"Kontrast {a['hex']} / {b['hex']}: {oran:.2f}:1 ({kontrast_durumu(oran)})")
+
+    zemin, yazi, vurgu = rol_bul(renkler, "zemin"), rol_bul(renkler, "metin"), rol_bul(renkler, "vurgu")
+    if zemin and yazi and kontrast(zemin["hex"], yazi["hex"]) < 4.5:
+        r.hata(f"Metin rengi zeminde okunmuyor: {kontrast(zemin['hex'], yazi['hex']):.2f}:1 (en az 4.5:1)")
+    if zemin and vurgu:
+        oran = kontrast(zemin["hex"], vurgu["hex"])
+        if oran < 4.5 and "büyük" not in metin.lower() and "buyuk" not in metin.lower():
+            r.uyari(f"Vurgu zeminde {oran:.2f}:1. Kite 'sadece buyuk yazida kullanilir' notu ekle")
+
+
+def varlik_kontrol(varliklar, r):
+    if not varliklar.is_dir():
+        return
     vreadme = varliklar / "README.md"
-    if varliklar.is_dir():
-        if not vreadme.exists():
-            r.uyari("varliklar/README.md yok (her varligin nerede kullanildigini yaz)")
-        else:
-            anilan = set(re.findall(r"([A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|svg|pdf|webp))", oku(vreadme)))
-            for ad in sorted(anilan):
-                if not (varliklar / ad).exists():
-                    r.uyari(f"varliklar/README.md '{ad}' dosyasindan bahsediyor ama dosya yok")
-            mevcut = [p.name for p in varliklar.iterdir() if p.is_file() and p.name != "README.md"]
-            r.bilgi(f"varliklar/: {len(mevcut)} dosya")
+    if not vreadme.exists():
+        r.uyari("varliklar/README.md yok (her varligin nerede kullanildigini yaz)")
+        return
+    anilan = set(re.findall(r"([A-Za-z0-9_.-]+\.(?:png|jpg|jpeg|svg|pdf|webp))", oku(vreadme)))
+    for ad in sorted(anilan):
+        if not (varliklar / ad).exists():
+            r.uyari(f"varliklar/README.md '{ad}' dosyasindan bahsediyor ama dosya yok")
+    mevcut = [p.name for p in varliklar.iterdir() if p.is_file() and p.name != "README.md"]
+    for ad in mevcut:
+        if ad not in anilan:
+            r.uyari(f"varliklar/{ad} README.md icinde anlatilmamis")
+    r.bilgi(f"varliklar/: {len(mevcut)} dosya")
 
 
 def main():
     ap = argparse.ArgumentParser(description="Marka kiti klasorunu dogrular.")
     ap.add_argument("klasor")
+    ap.add_argument("--hizli", action="store_true", help="Hizli kit (4 parca) olarak kontrol et")
     ap.add_argument("--sadece-frontmatter", action="store_true",
                     help="Sadece SKILL.md frontmatter kurallarini kontrol et")
     args = ap.parse_args()
     klasor = Path(args.klasor).resolve()
     if not klasor.is_dir():
-        print(f"[HATA]  klasor bulunamadi: {klasor}")
+        print(f"[HATA ] klasor bulunamadi: {klasor}")
         return 1
     r = Rapor()
     print(f"Kontrol: {klasor}\n")
     govde = frontmatter_kontrol(klasor, r)
     if not args.sadece_frontmatter:
-        kit_kontrol(klasor, govde, r)
+        kit_kontrol(klasor, govde, args.hizli, r)
     r.yazdir()
     return 1 if r.hatalar else 0
 
