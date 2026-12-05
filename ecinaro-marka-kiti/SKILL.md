@@ -1,9 +1,9 @@
 ---
-name: brainlab-canva-marka-kiti
-description: Markayı Claude'a klasörle öğretir ve Canva bağlayıcısıyla markaya uygun tasarım ürettirir. Mini mülakatla (her mesajda tek soru) modüler bir marka kiti skill'i kurar (SKILL.md haritası, dil-kurallari.md, gorsel-kurallar.md, varliklar/), kiti günceller, Canva'da broşür, story, post ve sunum üretir, çıkan tasarımı kurallara göre denetler. Tetikle "marka kiti kur", "markamı Claude'a öğret", "brand kit", "marka kılavuzu", "Canva'da markama uygun tasarım", "Canva ortalama tasarım çıkarıyor", "marka kitini güncelle", "bu tasarım markaya uygun mu", "/brainlab-canva-marka-kiti".
+name: ecinaro-marka-kiti
+description: Markayı Claude'a klasörle öğretir ve Canva bağlayıcısıyla markaya uygun tasarım ürettirir. Mini mülakatla (her mesajda tek soru) modüler bir marka kiti skill'i kurar (SKILL.md haritası, dil-kurallari.md, gorsel-kurallar.md, varliklar/), kiti günceller, Canva'da broşür, story, post ve sunum üretir, çıkan tasarımı kurallara göre denetler. Tetikle "marka kiti kur", "markamı Claude'a öğret", "brand kit", "marka kılavuzu", "Canva'da markama uygun tasarım", "Canva ortalama tasarım çıkarıyor", "marka kitini güncelle", "bu tasarım markaya uygun mu", "/ecinaro-marka-kiti".
 ---
 
-# brainlab-canva-marka-kiti
+# ecinaro-marka-kiti
 
 Canva bağlayıcısını Claude'a bağlamak tek başına yetmez. Tek satırlık bir promptla gelen tasarım, milyonlarca genel örneğin ortalamasıdır. Bu skill markayı Claude'a klasör halinde öğretir ve Canva'ya o kurallarla sipariş geçer.
 

@@ -1,4 +1,4 @@
-# BR(AI)N Lab Canva Marka Kiti
+# ecinaro marka kiti
 
 Claude'a Canva'yı bağlamak tek başına yetmez. "Bana bir indirim story'si yap" yazdığınızda gelen tasarım, internette gördüğümüz binlerce tasarımın ortalamasıdır. Sorun Canva'da değil, Claude'un sizin markanızı tanımamasında.
 
@@ -29,14 +29,14 @@ markaniz-marka-kiti/
 
 | Yol | Ne yapar |
 |---|---|
-| `brainlab-canva-marka-kiti/` | Kurucu skill. 4 mod: KUR, GÜNCELLE, CANVA'DA ÜRET, DENETLE |
-| `brainlab-canva-marka-kiti/references/mulakat-akisi.md` | Soru bankası (22 soru), mülakat kuralları, bitiş şartı |
-| `brainlab-canva-marka-kiti/references/dosya-sablonlari.md` | 4 dosyanın doldurulacak şablonları |
-| `brainlab-canva-marka-kiti/references/canva-akisi.md` | Bağlayıcı kurulumu, ölçü tablosu, marka brief kalıbı, prompt kalıpları, dışa aktarma |
-| `brainlab-canva-marka-kiti/references/kalite-kontrol.md` | 8 kırmızı, 8 sarı maddelik denetim listesi |
-| `brainlab-canva-marka-kiti/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
-| `brainlab-canva-marka-kiti/scripts/kit_dogrula.py` | Kiti doğrular: frontmatter, eksik dosya, doldurulmamış alan, HEX, renk kontrastı |
-| `brainlab-canva-marka-kiti/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
+| `ecinaro-marka-kiti/` | Kurucu skill. 4 mod: KUR, GÜNCELLE, CANVA'DA ÜRET, DENETLE |
+| `ecinaro-marka-kiti/references/mulakat-akisi.md` | Soru bankası (22 soru), mülakat kuralları, bitiş şartı |
+| `ecinaro-marka-kiti/references/dosya-sablonlari.md` | 4 dosyanın doldurulacak şablonları |
+| `ecinaro-marka-kiti/references/canva-akisi.md` | Bağlayıcı kurulumu, ölçü tablosu, marka brief kalıbı, prompt kalıpları, dışa aktarma |
+| `ecinaro-marka-kiti/references/kalite-kontrol.md` | 8 kırmızı, 8 sarı maddelik denetim listesi |
+| `ecinaro-marka-kiti/references/ornek-diyalog.md` | Mülakat ve üretim için örnek konuşma |
+| `ecinaro-marka-kiti/scripts/kit_dogrula.py` | Kiti doğrular: frontmatter, eksik dosya, doldurulmamış alan, HEX, renk kontrastı |
+| `ecinaro-marka-kiti/scripts/kit_paketle.py` | Kiti claude.ai'ye yüklenecek zip'e çevirir |
 | `ornek-kit/yaprak-kahve-marka-kiti/` | **Örnek** bitmiş kit. Yaprak Kahve kurgusal bir markadır |
 
 ## Kurulum
@@ -60,17 +60,17 @@ Canva Teams ya da Enterprise kullanıyorsanız yöneticinin Canva Admin panelind
 **claude.ai:**
 1. Ayarlarda kod yürütmenin (Code execution and file creation) açık olduğundan emin olun.
 2. Bu repoyu indirin (Code > Download ZIP) ve açın.
-3. `brainlab-canva-marka-kiti` klasörünü zip'leyin. Ya da hazır betiği kullanın:
+3. `ecinaro-marka-kiti` klasörünü zip'leyin. Ya da hazır betiği kullanın:
    ```bash
-   python brainlab-canva-marka-kiti/scripts/kit_paketle.py brainlab-canva-marka-kiti --sadece-frontmatter
+   python ecinaro-marka-kiti/scripts/kit_paketle.py ecinaro-marka-kiti --sadece-frontmatter
    ```
-4. Customize > Skills > Upload skill ile `brainlab-canva-marka-kiti.zip` dosyasını yükleyin ve açın.
+4. Customize > Skills > Upload skill ile `ecinaro-marka-kiti.zip` dosyasını yükleyin ve açın.
 
 **Claude Code:**
 
 ```bash
-git clone https://github.com/spicy-the-spicy/ecinaro-canva-marka-kiti.git
-cp -r ecinaro-canva-marka-kiti/brainlab-canva-marka-kiti ~/.claude/skills/
+git clone https://github.com/spicy-the-spicy/ecinaro-marka-kiti.git
+cp -r ecinaro-marka-kiti/ecinaro-marka-kiti ~/.claude/skills/
 ```
 
 Windows'ta hedef klasör `%USERPROFILE%\.claude\skills\` olur. Claude Code'u yeniden başlatın.
@@ -125,10 +125,10 @@ Python 3.8+ yeterli, ek paket gerekmez.
 
 ```bash
 # kiti doğrula
-python brainlab-canva-marka-kiti/scripts/kit_dogrula.py ornek-kit/yaprak-kahve-marka-kiti
+python ecinaro-marka-kiti/scripts/kit_dogrula.py ornek-kit/yaprak-kahve-marka-kiti
 
 # kiti zip yap (önce doğrular, hata varsa paketlemez)
-python brainlab-canva-marka-kiti/scripts/kit_paketle.py ornek-kit/yaprak-kahve-marka-kiti --cikti dist
+python ecinaro-marka-kiti/scripts/kit_paketle.py ornek-kit/yaprak-kahve-marka-kiti --cikti dist
 ```
 
 Doğrulayıcı şunlara bakar: `name` küçük harf ve tire mi, `description` 1024 karakteri aşıyor mu, zorunlu dosyalar var mı, doldurulmamış `{{...}}` alanı kaldı mı, HEX kodları 6 haneli mi, `varliklar/README.md` içinde adı geçen dosyalar gerçekten var mı. Ayrıca kitteki renk çiftlerinin kontrast oranını yazar.
